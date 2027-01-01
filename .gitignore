@@ -2,3 +2,4 @@ build/
 dist/
 tmp/
 .vagrant/
+*.log

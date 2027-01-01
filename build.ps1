@@ -15,16 +15,19 @@ if (Test-Path env:WORKING_DIRECTORY) {
     [System.IO.Directory]::SetCurrentDirectory($env:WORKING_DIRECTORY)
 }
 
+# see https://chocolatey.org/packages/vcredist140
+choco install -y vcredist140
+
 # see https://nodejs.org/en/
 # see https://github.com/nodejs/node
 # renovate: datasource=node depName=node versioning=node
-$NODEJS_VERSION='24.21.0'
+$NODEJS_VERSION='26.15.1'
 
 # see https://playwright.dev
 # see https://github.com/microsoft/playwright
 # see https://www.npmjs.com/package/@playwright/test
 # renovate: datasource=npm depName=@playwright/test
-$PLAYWRIGHT_TEST_VERSION='1.63.0'
+$PLAYWRIGHT_TEST_VERSION='1.66.1'
 
 # reset the PATH to ensure we only use our standalone binaries.
 $env:PATH = "$PWD\build\.node;C:\Windows\System32;C:\Windows"
@@ -85,3 +88,8 @@ Compress-Archive `
     -DestinationPath ../dist/playwright-standalone-windows.zip `
     -Path *
 Pop-Location
+if (Test-Path /vagrant) {
+    Write-Output "Copying the bundle to /vagrant/dist..."
+    mkdir -Force /vagrant/dist | Out-Null
+    Copy-Item dist/playwright-standalone-windows.zip /vagrant/dist
+}

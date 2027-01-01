@@ -51,5 +51,6 @@ Build and install the base images from:
 Build and test the binaries in a libvirt virtual machine:
 
 ```bash
-vagrant up --no-destroy-on-error --no-tty --provider=libvirt
+vagrant up --no-destroy-on-error --no-tty --provider=libvirt ubuntu 2>&1 | tee build-ubuntu.log
+vagrant up --no-destroy-on-error --no-tty --provider=libvirt windows 2>&1 | tee build-windows.log
 ```

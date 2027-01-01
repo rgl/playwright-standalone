@@ -59,6 +59,7 @@ Vagrant.configure(2) do |config|
         smb_username: ENV['VAGRANT_SMB_USERNAME'] || ENV['USER'],
         smb_password: ENV['VAGRANT_SMB_PASSWORD']
     end
+    config.vm.provision :shell, inline: "$env:chocolateyVersion='2.8.0'; Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))", name: "Install Chocolatey"
     config.vm.provision :shell, path: 'build.ps1', env: WINDOWS_PROVISION_ENV
     config.vm.provision :shell, path: 'test.ps1', env: WINDOWS_PROVISION_ENV
   end

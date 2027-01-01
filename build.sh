@@ -4,13 +4,13 @@ set -euo pipefail
 # see https://nodejs.org
 # see https://github.com/nodejs/node
 # renovate: datasource=node depName=node versioning=node
-NODEJS_VERSION='24.21.0'
+NODEJS_VERSION='26.15.1'
 
 # see https://playwright.dev
 # see https://github.com/microsoft/playwright
 # see https://www.npmjs.com/package/@playwright/test
 # renovate: datasource=npm depName=@playwright/test
-PLAYWRIGHT_TEST_VERSION='1.63.0'
+PLAYWRIGHT_TEST_VERSION='1.66.1'
 
 # reset the PATH to ensure we only use our standalone binaries.
 export PATH="$PWD/build/.node/bin:/usr/bin"
@@ -63,3 +63,8 @@ mkdir dist
 pushd build
 zip --symlinks -9 -r ../dist/playwright-standalone-ubuntu.zip .
 popd
+if [ -d /vagrant ]; then
+    echo "Copying the bundle to /vagrant/dist..."
+    install -d /vagrant/dist
+    install dist/playwright-standalone-ubuntu.zip /vagrant/dist
+fi
